@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sinh Viên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/student-form.css">
+</head>
+<body class="form-page">
+    <div class="form-wrapper">
+        <div class="container">
+            <h1 th:if="${student.id == null}"><i class="fas fa-user-plus"></i>Thêm Sinh Viên Mới</h1>
+            <h1 th:if="${student.id != null}"><i class="fas fa-user-edit"></i>Sửa Thông Tin Sinh Viên</h1>
+
+            <!-- Form Thêm Mới -->
+            <form th:if="${student.id == null}" method="post" action="/students/add" th:object="${student}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i>Tên Sinh Viên *</label>
+                        <input type="text" id="name" name="name" th:field="*{name}" required 
+                               placeholder="Nhập tên sinh viên">
+                    </div>
+                    <div class="form-group">
+                        <label for="age"><i class="fas fa-birthday-cake"></i>Tuổi *</label>
+                        <input type="number" id="age" name="age" th:field="*{age}" required 
+                               placeholder="Nhập tuổi" min="1" max="100">
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i>Email *</label>
+                        <input type="email" id="email" name="email" th:field="*{email}" required 
+                               placeholder="Nhập email">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i>Số Điện Thoại</label>
+                        <input type="tel" id="phone" name="phone" th:field="*{phone}" 
+                               placeholder="Nhập số điện thoại">
+                    </div>
+                    <div class="form-group">
+                        <label for="className"><i class="fas fa-school"></i>Lớp</label>
+                        <input type="text" id="className" name="className" th:field="*{className}" 
+                               placeholder="Nhập lớp (VD: K14)">
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-map-marker-alt"></i>Địa Chỉ</label>
+                        <input type="text" id="address" name="address" th:field="*{address}" 
+                               placeholder="Nhập địa chỉ">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-submit"><i class="fas fa-plus"></i>Thêm Sinh Viên</button>
+                    <a href="/students" class="btn btn-cancel"><i class="fas fa-times"></i>Hủy</a>
+                </div>
+            </form>
+
+            <!-- Form Sửa -->
+            <form th:if="${student.id != null}" method="post" 
+                  th:action="@{/students/edit/{id}(id=${student.id})}" th:object="${student}">
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="id"><i class="fas fa-hashtag"></i>Mã Sinh Viên</label>
+                        <input type="number" id="id" th:value="${student.id}" disabled>
+                        <div class="hint"><i class="fas fa-info-circle"></i>Mã sinh viên không thể thay đổi</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i>Tên Sinh Viên *</label>
+                        <input type="text" id="name" name="name" th:field="*{name}" required 
+                               placeholder="Nhập tên sinh viên">
+                    </div>
+                    <div class="form-group">
+                        <label for="age"><i class="fas fa-birthday-cake"></i>Tuổi *</label>
+                        <input type="number" id="age" name="age" th:field="*{age}" required 
+                               placeholder="Nhập tuổi" min="1" max="100">
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i>Email *</label>
+                        <input type="email" id="email" name="email" th:field="*{email}" required 
+                               placeholder="Nhập email">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i>Số Điện Thoại</label>
+                        <input type="tel" id="phone" name="phone" th:field="*{phone}" 
+                               placeholder="Nhập số điện thoại">
+                    </div>
+                    <div class="form-group">
+                        <label for="className"><i class="fas fa-school"></i>Lớp</label>
+                        <input type="text" id="className" name="className" th:field="*{className}" 
+                               placeholder="Nhập lớp (VD: K14)">
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-map-marker-alt"></i>Địa Chỉ</label>
+                        <input type="text" id="address" name="address" th:field="*{address}" 
+                               placeholder="Nhập địa chỉ">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-submit"><i class="fas fa-save"></i>Cập Nhật</button>
+                    <a href="/students" class="btn btn-cancel"><i class="fas fa-times"></i>Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

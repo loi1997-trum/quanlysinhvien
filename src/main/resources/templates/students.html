@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sinh Viên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/students.css">
+</head>
+<body class="students-page">
+    <aside class="sidebar">
+        <div class="sidebar-title"><i class="fas fa-graduation-cap"></i>Quản Lý SV</div>
+        <ul class="sidebar-menu">
+            <li><a href="/"><i class="fas fa-home"></i>Trang Chủ</a></li>
+            <li><a href="/students" class="active"><i class="fas fa-users"></i>Sinh Viên</a></li>
+            <li><a href="#"><i class="fas fa-chalkboard-user"></i>Thống Kê</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div th:if="${message}" class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${message}"></span>
+        </div>
+        <div th:if="${error}" class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="header">
+            <h1><i class="fas fa-book"></i>Quản Lý Sinh Viên</h1>
+            <a href="/students/add" class="btn"><i class="fas fa-plus"></i>Thêm Mới</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-pie"></i>Tổng Sinh Viên</h3>
+                <div class="number" th:text="${totalStudents}">0</div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <form class="search-form" method="get" action="/students">
+                <input type="text" name="search" placeholder="🔍 Tìm kiếm theo tên..." th:value="${search}">
+                <button type="submit" class="btn"><i class="fas fa-search"></i>Tìm</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <div th:if="${#lists.isEmpty(students)}" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h2>Không có sinh viên nào</h2>
+                <p>Hãy thêm sinh viên đầu tiên của bạn!</p>
+                <a href="/students/add" class="btn" style="margin-top: 20px;"><i class="fas fa-plus"></i>Thêm Sinh Viên</a>
+            </div>
+
+            <table th:if="${!#lists.isEmpty(students)}">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-hashtag"></i> ID</th>
+                        <th><i class="fas fa-user"></i> Tên</th>
+                        <th><i class="fas fa-birthday-cake"></i> Tuổi</th>
+                        <th><i class="fas fa-envelope"></i> Email</th>
+                        <th><i class="fas fa-phone"></i> Số ĐT</th>
+                        <th><i class="fas fa-map-marker-alt"></i> Địa Chỉ</th>
+                        <th><i class="fas fa-school"></i> Lớp</th>
+                        <th><i class="fas fa-cogs"></i> Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.id}"></td>
+                        <td th:text="${student.name}"></td>
+                        <td th:text="${student.age}"></td>
+                        <td th:text="${student.email}"></td>
+                        <td th:text="${student.phone}"></td>
+                        <td th:text="${student.address}"></td>
+                        <td th:text="${student.className}"></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-sm" title="Sửa"><i class="fas fa-edit"></i>Sửa</a>
+                                <a th:href="@{/students/delete/{id}(id=${student.id})}" 
+                                   onclick="return confirm('Xóa sinh viên này?');" 
+                                   class="btn btn-sm btn-danger" title="Xóa"><i class="fas fa-trash"></i>Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
